@@ -92,6 +92,18 @@ class Config:
         config.LOGIN_MAX_ATTEMPTS = max(1, int(env_vars.get("LOGIN_MAX_ATTEMPTS", "3")))
         config.LOGIN_RETRY_BASE_DELAY = max(5, int(env_vars.get("LOGIN_RETRY_BASE_DELAY", "20")))
 
+        # Upstash-backed cookie override. If the dashboard or Telegram bot wrote
+        # a fresher cookie into KV, prefer it over the .env / GitHub-Secret value.
+        try:
+            from src import kv_client
+            if kv_client.is_configured():
+                kv_cookie = kv_client.get_cookie()
+                if kv_cookie:
+                    print(f"[config] Using LinkedIn cookie from Upstash ({len(kv_cookie)} chars)")
+                    config.LINKEDIN_LI_AT = kv_cookie
+        except Exception as exc:  # noqa: BLE001 - never let KV crash startup
+            print(f"[config] Upstash cookie lookup skipped: {exc}")
+
         return config
     
     @staticmethod

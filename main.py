@@ -19,6 +19,7 @@ from src.browser_stealth import StealthBrowser
 from src.linkedin_client import LinkedInClient
 from src.telegram_notifier import notifier
 from src.recruiter_search import search_generator
+from src import kv_client
 
 
 # IST Timezone
@@ -53,6 +54,22 @@ def run_outreach(dry_run: bool = False, limit: Optional[int] = None):
     original_stderr = sys.stderr
     sys.stdout = logger
     sys.stderr = logger
+
+    started_at = time.time()
+    triggered_by = (
+        "schedule"
+        if os.getenv("GITHUB_EVENT_NAME") == "schedule"
+        else (
+            "telegram"
+            if os.getenv("TRIGGERED_BY") == "telegram"
+            else ("dashboard" if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" else "schedule")
+        )
+    )
+    workflow_run_id_raw = os.getenv("GITHUB_RUN_ID", "")
+    workflow_run_id = int(workflow_run_id_raw) if workflow_run_id_raw.isdigit() else None
+    html_url = None
+    if workflow_run_id and os.getenv("GITHUB_REPOSITORY"):
+        html_url = f"https://github.com/{os.getenv('GITHUB_REPOSITORY')}/actions/runs/{workflow_run_id}"
 
     print(f"\n{'='*50}")
     print(f"LinkedIn Outreach Started at {datetime.now(IST).strftime('%Y-%m-%d %H:%M:%S')} IST")
@@ -228,7 +245,32 @@ def run_outreach(dry_run: bool = False, limit: Optional[int] = None):
         # Send the log file
         print("Uploading session log to Telegram...")
         notifier.send_log_file(log_filename, caption=f"Log: {datetime.now(IST).strftime('%Y-%m-%d %H:%M')}")
-    
+
+        # Push run summary to Upstash so the dashboard reflects it.
+        if kv_client.is_configured():
+            sent = int(results.get("sent", 0) or 0)
+            failed = int(results.get("failed", 0) or 0)
+            attempted = sent + failed
+            errors = results.get("errors") or []
+            if results.get("success") and not errors:
+                status = "success"
+            elif sent > 0:
+                status = "partial"
+            else:
+                status = "failed"
+            record = kv_client.make_run_record(
+                workflow_run_id=workflow_run_id,
+                status=status,
+                started_at=started_at,
+                finished_at=time.time(),
+                invites_sent=sent,
+                invites_attempted=attempted,
+                triggered_by=triggered_by,
+                error_summary="; ".join(str(e) for e in errors)[:500] if errors else None,
+                html_url=html_url,
+            )
+            kv_client.push_run(record)
+
     return results
 
 
