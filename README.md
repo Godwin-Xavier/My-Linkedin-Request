@@ -13,7 +13,7 @@ Automated daily outreach to global recruiters using stealth browser automation, 
 
 - 🕵️ **Stealth Mode**: Uses undetected-chromedriver + selenium-stealth to avoid bot detection
 - 🤖 **AI-Powered Search**: Gemini API generates diverse recruiter search queries
-- 📨 **Daily Automation**: Sends 14 connection requests per day at 9:30 AM IST
+- 📨 **Daily Automation**: Sends 14 connection requests per day at 8:30 AM IST
 - 📱 **Telegram Notifications**: Daily summaries and error alerts
 - 🗄️ **Duplicate Prevention**: SQLite database tracks sent invites
 - 🐳 **Docker Ready**: One-command deployment to Claw Cloud
@@ -107,7 +107,7 @@ docker-compose logs -f
 
 This repo now includes a scheduler workflow at `.github/workflows/linkedin-automation.yml`.
 
-- Schedule: **09:00 IST daily** (cron `30 3 * * *` in UTC)
+- Schedule: **08:30 IST daily** (cron `0 3 * * *` in UTC)
 - Also supports manual run from Actions tab (`workflow_dispatch`)
 
 Set these GitHub Repository Secrets:
@@ -136,7 +136,7 @@ Notes:
 
 | Command | Description |
 |---------|-------------|
-| `python main.py` | Start scheduler (runs daily at 9:30 AM IST) |
+| `python main.py` | Start scheduler (runs daily at 8:30 AM IST) |
 | `python main.py --run-now` | Run outreach immediately |
 | `python main.py --dry-run` | Simulate without sending invites |
 | `python main.py --limit 5` | Override daily limit |

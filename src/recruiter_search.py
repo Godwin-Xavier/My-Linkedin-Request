@@ -31,7 +31,7 @@ class RecruiterSearchGenerator:
         "Recruiter",
     ]
     
-    # Fallback queries focused on US, Canada, Australia
+    # Fallback queries focused on US, Canada, India
     FALLBACK_QUERIES = [
         ("Recruiter", "United States"),
         ("Senior Recruiter", "United States"),
@@ -47,13 +47,13 @@ class RecruiterSearchGenerator:
         ("Staffing Consultant", "Canada"),
         ("Talent Acquisition Recruiter", "Canada"),
         ("Hiring Specialist", "Canada"),
-        ("Recruiter", "Australia"),
-        ("Senior Recruiter", "Australia"),
-        ("Technical Recruiter", "Australia"),
-        ("Recruitment Consultant", "Australia"),
-        ("Staffing Consultant", "Australia"),
-        ("Talent Acquisition Recruiter", "Australia"),
-        ("Hiring Specialist", "Australia"),
+        ("Recruiter", "India"),
+        ("Senior Recruiter", "India"),
+        ("Technical Recruiter", "India"),
+        ("Recruitment Consultant", "India"),
+        ("Staffing Consultant", "India"),
+        ("Talent Acquisition Recruiter", "India"),
+        ("Hiring Specialist", "India"),
     ]
     
     def __init__(self):

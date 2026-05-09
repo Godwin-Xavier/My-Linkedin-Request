@@ -67,7 +67,7 @@ python main.py --run-now --dry-run
 # Real run
 python main.py --run-now
 
-# Scheduled mode (daily at 9:30 AM IST)
+# Scheduled mode (daily at 8:30 AM IST)
 python main.py
 ```
 

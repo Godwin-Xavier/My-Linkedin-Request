@@ -29,8 +29,8 @@ class Config:
     
     # Automation
     DAILY_INVITE_LIMIT: int = 14
-    SCHEDULE_TIME: str = "09:30"
-    PRIORITY_LOCATIONS: list = ["United States", "Canada", "Australia"]
+    SCHEDULE_TIME: str = "08:30"
+    PRIORITY_LOCATIONS: list = ["United States", "Canada", "India"]
     
     # Browser
     HEADLESS: bool = True
@@ -76,10 +76,10 @@ class Config:
         
         # Automation
         config.DAILY_INVITE_LIMIT = int(env_vars.get("DAILY_INVITE_LIMIT", "14"))
-        config.SCHEDULE_TIME = env_vars.get("SCHEDULE_TIME", "09:30")
-        
+        config.SCHEDULE_TIME = env_vars.get("SCHEDULE_TIME", "08:30")
+
         # Priority locations
-        locations_str = env_vars.get("PRIORITY_LOCATIONS", "United States,Canada,Australia")
+        locations_str = env_vars.get("PRIORITY_LOCATIONS", "United States,Canada,India")
         config.PRIORITY_LOCATIONS = [loc.strip() for loc in locations_str.split(",")]
         
         # Browser

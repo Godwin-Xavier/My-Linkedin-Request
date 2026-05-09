@@ -2,7 +2,7 @@ name: LinkedIn Automation
 
 on:
   schedule:
-    - cron: "30 3 * * *" # 09:00 IST daily
+    - cron: "0 3 * * *" # 08:30 IST daily (03:00 UTC)
   workflow_dispatch:
 
 permissions:
@@ -98,8 +98,8 @@ jobs:
               # This helps bypass anti-bot checks that look for headless properties
               "HEADLESS=false",
               "DAILY_INVITE_LIMIT=14",
-              "SCHEDULE_TIME=09:00",
-              "PRIORITY_LOCATIONS=United States,Canada,Australia",
+              "SCHEDULE_TIME=08:30",
+              "PRIORITY_LOCATIONS=United States,Canada,India",
               "MIN_DELAY=3",
               "MAX_DELAY=8",
               "PREFER_UC_IN_GHA=true",
