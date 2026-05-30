@@ -1,11 +1,11 @@
 "use client";
-import { useState, useTransition } from "react";
+import { Suspense, useState, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Lock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 
-export default function LoginPage() {
+function LoginForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -30,6 +30,26 @@ export default function LoginPage() {
   }
 
   return (
+    <form onSubmit={submit} className="surface p-6 space-y-3">
+      <label className="text-xs text-ink-muted block">Dashboard password</label>
+      <Input
+        type="password"
+        value={password}
+        autoFocus
+        onChange={(e) => setPassword(e.target.value)}
+        placeholder="••••••••"
+        autoComplete="current-password"
+      />
+      {error ? <p className="text-xs text-danger">{error}</p> : null}
+      <Button type="submit" loading={pending} className="w-full">
+        Sign in <ArrowRight className="h-3.5 w-3.5" />
+      </Button>
+    </form>
+  );
+}
+
+export default function LoginPage() {
+  return (
     <main className="min-h-screen grid place-items-center px-6">
       <div className="w-full max-w-sm animate-fade-up">
         <div className="mb-8 text-center">
@@ -43,21 +63,13 @@ export default function LoginPage() {
             Enter the dashboard password to continue.
           </p>
         </div>
-        <form onSubmit={submit} className="surface p-6 space-y-3">
-          <label className="text-xs text-ink-muted block">Dashboard password</label>
-          <Input
-            type="password"
-            value={password}
-            autoFocus
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
-            autoComplete="current-password"
-          />
-          {error ? <p className="text-xs text-danger">{error}</p> : null}
-          <Button type="submit" loading={pending} className="w-full">
-            Sign in <ArrowRight className="h-3.5 w-3.5" />
-          </Button>
-        </form>
+        <Suspense
+          fallback={
+            <div className="surface p-6 text-sm text-ink-muted">Loading…</div>
+          }
+        >
+          <LoginForm />
+        </Suspense>
         <p className="mt-6 text-center text-[11px] text-ink-subtle">
           Set <code className="font-mono">DASHBOARD_PASSWORD</code> in Vercel env vars.
         </p>

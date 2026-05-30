@@ -39,3 +39,4 @@ htmlcov/
 # Chrome
 chromedriver
 chrome-linux/
+.vercel
